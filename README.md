@@ -8,7 +8,11 @@ daily.dev keeps all loaded feed pages in memory. Each new page makes React rende
 
 ## Fix
 
-- `trim.js` removes the oldest feed pages when the feed has more than 10 pages. It keeps the 6 newest pages. It keeps the card on the screen in the same position.
+- `trim.js` shows only a window of feed pages. It keeps the other pages in memory as data, not as cards.
+  - When you scroll down past 10 pages, it moves the oldest pages to memory.
+  - When you scroll back up, it puts those pages back. You do not lose posts.
+  - When the window gets too large, it moves the newest pages to memory. When you scroll down again, it gives back those pages. It does not send a new request to the server.
+  - After each change, it keeps the card on the screen in the same position.
 - `feed.css` tells the browser to skip render work for cards off the screen.
 
 Measured results after a long scroll:
@@ -28,9 +32,13 @@ Measured results after a long scroll:
 
 ## Settings
 
-Change `MAX_PAGES` and `KEEP_PAGES` at the top of `trim.js` to keep more or fewer posts.
+Change these values at the top of `trim.js`:
+
+- `MAX_PAGES`: the largest number of pages on the screen.
+- `KEEP_PAGES`: the number of pages to keep after a trim.
+- `RESTORE_PAGES`: the number of pages to put back in one step.
 
 ## Limits
 
-- Posts that the extension removes do not show when you scroll back up.
+- The stored pages stay in memory only on the current page. A page reload starts the feed again.
 - The extension reads the internal state of the site. A large site update can stop the trim. If this occurs, the feed works as before, without the fix.
