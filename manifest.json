@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "daily.dev Smooth Scroll",
+  "version": "1.0.0",
+  "description": "Keeps the daily.dev feed fast during long scrolls. Drops old feed pages and skips render work for cards off the screen.",
+  "content_scripts": [
+    {
+      "matches": ["https://daily.dev/*", "https://app.daily.dev/*"],
+      "css": ["feed.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://daily.dev/*", "https://app.daily.dev/*"],
+      "js": ["trim.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}

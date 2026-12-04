@@ -1,0 +1,7 @@
+/* Skip style, layout and paint for feed cards that are off the screen.
+   "auto 420px" keeps the last real height after the first render. */
+article[data-feed-item],
+article[class*="Card_"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
